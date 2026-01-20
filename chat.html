@@ -21,7 +21,11 @@
       --bubbleBot: rgba(255,255,255,.05);
     }
 
-    *{ box-sizing:border-box; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; }
+    *{
+      box-sizing:border-box;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    }
+
     body{
       margin:0;
       background: radial-gradient(900px 500px at 25% 15%, rgba(124,92,255,.18), transparent 60%),
@@ -53,12 +57,14 @@
       position:relative;
       overflow:hidden;
     }
+
     .brand{
       display:flex;
       align-items:center;
       gap:12px;
       margin-bottom:18px;
     }
+
     .logo{
       width:42px;
       height:42px;
@@ -66,11 +72,13 @@
       background: linear-gradient(135deg, rgba(124,92,255,.75), rgba(25,211,255,.55));
       box-shadow: 0 10px 30px rgba(124,92,255,.18);
     }
+
     .brand h1{
       font-size:16px;
       margin:0;
       line-height:1.1;
     }
+
     .brand p{
       margin:0;
       font-size:12px;
@@ -101,6 +109,7 @@
       outline:none;
       transition:.2s;
     }
+
     .input:focus{
       border-color: rgba(124,92,255,.6);
       box-shadow: 0 0 0 4px rgba(124,92,255,.12);
@@ -125,6 +134,7 @@
       transition: transform .08s ease, background .2s ease;
       user-select:none;
     }
+
     .btn:hover{ background: rgba(255,255,255,.10); }
     .btn:active{ transform: scale(.99); }
 
@@ -132,6 +142,7 @@
       background: linear-gradient(135deg, rgba(124,92,255,.9), rgba(25,211,255,.65));
       border: none;
     }
+
     .btnPrimary:hover{ filter: brightness(1.05); }
 
     .small{
@@ -156,4 +167,411 @@
     .chat{
       background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
       border:1px solid var(--border);
-      border-
+      border-radius:20px;
+      box-shadow: var(--shadow);
+      display:flex;
+      flex-direction:column;
+      overflow:hidden;
+      position:relative;
+    }
+
+    .chatHeader{
+      padding:16px 18px;
+      border-bottom:1px solid rgba(255,255,255,.08);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background: rgba(0,0,0,.25);
+      backdrop-filter: blur(10px);
+    }
+
+    .chatHeader strong{ font-size:14px; }
+    .chatHeader span{ font-size:12px; color:var(--muted); }
+
+    .messages{
+      flex:1;
+      padding:18px;
+      overflow:auto;
+      scroll-behavior:smooth;
+    }
+
+    .msg{
+      display:flex;
+      margin: 10px 0;
+      gap:10px;
+      align-items:flex-end;
+    }
+
+    .msg.user{ justify-content:flex-end; }
+
+    .bubble{
+      max-width:min(680px, 92%);
+      padding:12px 14px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      line-height:1.55;
+      font-size:14px;
+      white-space:pre-wrap;
+      word-wrap:break-word;
+    }
+
+    .user .bubble{
+      background: var(--bubbleUser);
+      border-color: rgba(124,92,255,.28);
+      border-bottom-right-radius:10px;
+    }
+
+    .bot .bubble{
+      background: var(--bubbleBot);
+      border-color: rgba(255,255,255,.10);
+      border-bottom-left-radius:10px;
+    }
+
+    .avatar{
+      width:34px;height:34px;border-radius:12px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:900;
+      color:rgba(233,238,252,.9);
+      user-select:none;
+    }
+
+    .composer{
+      padding:14px;
+      border-top:1px solid rgba(255,255,255,.08);
+      background: rgba(0,0,0,.22);
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+
+    .composer textarea{
+      flex:1;
+      height:48px;
+      max-height:120px;
+      resize:none;
+      padding:12px 14px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      color:var(--text);
+      outline:none;
+    }
+
+    .composer textarea:focus{
+      border-color: rgba(25,211,255,.55);
+      box-shadow: 0 0 0 4px rgba(25,211,255,.10);
+    }
+
+    .sendBtn{
+      width:52px;height:48px;
+      border-radius:16px;
+      border:none;
+      cursor:pointer;
+      background: linear-gradient(135deg, rgba(124,92,255,.9), rgba(25,211,255,.6));
+      font-weight:900;
+      color:var(--text);
+      transition:.15s;
+    }
+
+    .sendBtn:hover{ filter:brightness(1.05); }
+
+    .sendBtn:disabled{
+      opacity:.55;
+      cursor:not-allowed;
+      filter: grayscale(1);
+    }
+
+    .typing{
+      display:inline-flex;
+      gap:6px;
+      align-items:center;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .dot{
+      width:6px;height:6px;border-radius:99px;
+      background: rgba(233,238,252,.8);
+      opacity:.4;
+      animation: bounce 1.2s infinite ease-in-out;
+    }
+
+    .dot:nth-child(2){ animation-delay:.15s; }
+    .dot:nth-child(3){ animation-delay:.30s; }
+
+    @keyframes bounce{
+      0%,80%,100%{ transform: translateY(0); opacity:.35; }
+      40%{ transform: translateY(-4px); opacity:1; }
+    }
+
+    @media (max-width: 900px){
+      .app{ grid-template-columns: 1fr; height:auto; }
+      .sidebar{ order:2; }
+      .chat{ height: 70vh; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo"></div>
+        <div>
+          <h1>AI Chatbot</h1>
+          <p>Single-file • Stylish Dark UI</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="label">OpenAI API Key</div>
+        <input class="input" id="apiKey" type="password" placeholder="Paste your OpenAI API key..." />
+        <div class="btnRow">
+          <button class="btn btnPrimary" id="saveKeyBtn">Save</button>
+          <button class="btn" id="clearBtn">Clear Chat</button>
+        </div>
+        <p class="small" style="margin-top:10px;">
+          ⚠️ Browser apps expose keys. For real deployment use backend.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="label">Model</div>
+        <input class="input" id="model" value="gpt-4o-mini" />
+        <p class="small" style="margin:10px 0 0;">
+          Recommended: <span class="pill">gpt-4o-mini</span>
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="label">System Instruction</div>
+        <textarea class="input" id="system" style="height:120px; resize:none;">You are a helpful AI assistant. Keep answers clear, friendly, and practical.</textarea>
+      </div>
+
+      <p class="small">
+        Built by <b>Sanjay</b> 💜<br/>
+        Tip: Press <b>Enter</b> to send (Shift+Enter for new line)
+      </p>
+    </aside>
+
+    <!-- Chat Area -->
+    <main class="chat">
+      <div class="chatHeader">
+        <div>
+          <strong>Chat</strong><br/>
+          <span id="status">Ready</span>
+        </div>
+        <span class="pill">Dark • Neat UI</span>
+      </div>
+
+      <div class="messages" id="messages"></div>
+
+      <div class="composer">
+        <textarea id="prompt" placeholder="Type your message..."></textarea>
+        <button class="sendBtn" id="sendBtn">➤</button>
+      </div>
+    </main>
+  </div>
+
+<script>
+  // ===== Utilities =====
+  const $ = (id) => document.getElementById(id);
+
+  function escapeHTML(str){
+    return str
+      .replaceAll("&","&amp;")
+      .replaceAll("<","&lt;")
+      .replaceAll(">","&gt;");
+  }
+
+  function setStatus(text){ $("status").textContent = text; }
+
+  function scrollToBottom(){
+    const el = $("messages");
+    el.scrollTop = el.scrollHeight;
+  }
+
+  // ===== UI Rendering =====
+  function addMessage(role, text){
+    const wrap = document.createElement("div");
+    wrap.className = "msg " + (role === "user" ? "user" : "bot");
+
+    if(role !== "user"){
+      const av = document.createElement("div");
+      av.className = "avatar";
+      av.textContent = "AI";
+      wrap.appendChild(av);
+    }
+
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.innerHTML = escapeHTML(text);
+    wrap.appendChild(bubble);
+
+    if(role === "user"){
+      const av = document.createElement("div");
+      av.className = "avatar";
+      av.textContent = "U";
+      wrap.appendChild(av);
+    }
+
+    $("messages").appendChild(wrap);
+    scrollToBottom();
+  }
+
+  function addTyping(){
+    const wrap = document.createElement("div");
+    wrap.className = "msg bot";
+    wrap.id = "typing";
+
+    const av = document.createElement("div");
+    av.className = "avatar";
+    av.textContent = "AI";
+
+    const bubble = document.createElement("div");
+    bubble.className = "typing";
+    bubble.innerHTML = `
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span style="margin-left:8px;">Thinking...</span>
+    `;
+
+    wrap.appendChild(av);
+    wrap.appendChild(bubble);
+    $("messages").appendChild(wrap);
+    scrollToBottom();
+  }
+
+  function removeTyping(){
+    const t = $("typing");
+    if(t) t.remove();
+  }
+
+  // ===== Chat Memory =====
+  let conversation = [];
+
+  function resetChat(){
+    conversation = [];
+    $("messages").innerHTML = "";
+    addMessage("assistant", "Hi Sanjay 👋 I'm your AI chatbot. Ask me anything!");
+  }
+
+  // ===== API Key Storage =====
+  const KEY_NAME = "OPENAI_API_KEY_SINGLE_HTML";
+
+  function loadKey(){
+    const k = localStorage.getItem(KEY_NAME);
+    if(k) $("apiKey").value = k;
+  }
+
+  $("saveKeyBtn").addEventListener("click", () => {
+    const key = $("apiKey").value.trim();
+    if(!key){
+      alert("Paste your OpenAI API key first.");
+      return;
+    }
+    localStorage.setItem(KEY_NAME, key);
+    alert("Saved ✅");
+  });
+
+  // ===== OpenAI API (Chat Completions - FIXED) =====
+  async function callOpenAI(userText){
+    const apiKey = $("apiKey").value.trim();
+    const model = $("model").value.trim() || "gpt-4o-mini";
+    const system = $("system").value.trim();
+
+    if(!apiKey) throw new Error("Missing API Key");
+
+    const messages = [
+      { role: "system", content: system },
+      ...conversation.map(m => ({ role: m.role, content: m.content })),
+      { role: "user", content: userText }
+    ];
+
+    const res = await fetch("https://api.openai.com/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Content-Type":"application/json",
+        "Authorization": "Bearer " + apiKey
+      },
+      body: JSON.stringify({
+        model: model,
+        messages: messages,
+        temperature: 0.7
+      })
+    });
+
+    if(!res.ok){
+      const errText = await res.text();
+      throw new Error(`API Error ${res.status}: ${errText}`);
+    }
+
+    const data = await res.json();
+    return (data.choices?.[0]?.message?.content || "").trim() || "No response received.";
+  }
+
+  // ===== Send Action =====
+  async function send(){
+    const text = $("prompt").value.trim();
+    if(!text) return;
+
+    $("prompt").value = "";
+    $("sendBtn").disabled = true;
+
+    addMessage("user", text);
+    conversation.push({ role:"user", content:text });
+
+    addTyping();
+    setStatus("AI is thinking...");
+
+    try{
+      const reply = await callOpenAI(text);
+      removeTyping();
+      addMessage("assistant", reply);
+      conversation.push({ role:"assistant", content: reply });
+      setStatus("Ready");
+    }catch(err){
+      removeTyping();
+      addMessage("assistant", "❌ " + err.message);
+      setStatus("Error");
+    }finally{
+      $("sendBtn").disabled = false;
+      $("prompt").focus();
+    }
+  }
+
+  // ===== Events =====
+  $("sendBtn").addEventListener("click", send);
+
+  $("prompt").addEventListener("keydown", (e) => {
+    if(e.key === "Enter" && !e.shiftKey){
+      e.preventDefault();
+      send();
+    }
+  });
+
+  $("clearBtn").addEventListener("click", () => {
+    if(confirm("Clear the chat?")){
+      resetChat();
+    }
+  });
+
+  // ===== Init =====
+  loadKey();
+  resetChat();
+</script>
+
+</body>
+</html>
