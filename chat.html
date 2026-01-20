@@ -8,13 +8,8 @@
   <style>
     :root{
       --bg:#05070c;
-      --panel:#0b1020;
-      --panel2:#0a0f1b;
       --text:#e9eefc;
       --muted:#a8b3d6;
-      --accent:#7c5cff;
-      --accent2:#19d3ff;
-      --danger:#ff4d6d;
       --border:rgba(255,255,255,.08);
       --shadow: 0 10px 40px rgba(0,0,0,.55);
       --bubbleUser: linear-gradient(135deg, rgba(124,92,255,.28), rgba(25,211,255,.12));
@@ -47,14 +42,12 @@
       gap:16px;
     }
 
-    /* Sidebar */
     .sidebar{
       background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
       border:1px solid var(--border);
       border-radius:20px;
       box-shadow: var(--shadow);
       padding:18px;
-      position:relative;
       overflow:hidden;
     }
 
@@ -110,11 +103,6 @@
       transition:.2s;
     }
 
-    .input:focus{
-      border-color: rgba(124,92,255,.6);
-      box-shadow: 0 0 0 4px rgba(124,92,255,.12);
-    }
-
     .btnRow{
       display:flex;
       gap:10px;
@@ -131,19 +119,12 @@
       color:var(--text);
       background: rgba(255,255,255,.07);
       border: 1px solid rgba(255,255,255,.12);
-      transition: transform .08s ease, background .2s ease;
-      user-select:none;
     }
-
-    .btn:hover{ background: rgba(255,255,255,.10); }
-    .btn:active{ transform: scale(.99); }
 
     .btnPrimary{
       background: linear-gradient(135deg, rgba(124,92,255,.9), rgba(25,211,255,.65));
       border: none;
     }
-
-    .btnPrimary:hover{ filter: brightness(1.05); }
 
     .small{
       font-size:12px;
@@ -151,19 +132,6 @@
       line-height:1.55;
     }
 
-    .pill{
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      padding:8px 10px;
-      border-radius:999px;
-      background: rgba(255,255,255,.06);
-      border:1px solid rgba(255,255,255,.10);
-      font-size:12px;
-      color: var(--muted);
-    }
-
-    /* Main chat */
     .chat{
       background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
       border:1px solid var(--border);
@@ -172,7 +140,6 @@
       display:flex;
       flex-direction:column;
       overflow:hidden;
-      position:relative;
     }
 
     .chatHeader{
@@ -192,7 +159,6 @@
       flex:1;
       padding:18px;
       overflow:auto;
-      scroll-behavior:smooth;
     }
 
     .msg{
@@ -209,22 +175,20 @@
       padding:12px 14px;
       border-radius:18px;
       border:1px solid rgba(255,255,255,.10);
-      box-shadow: 0 10px 30px rgba(0,0,0,.25);
       line-height:1.55;
       font-size:14px;
       white-space:pre-wrap;
       word-wrap:break-word;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
     }
 
     .user .bubble{
       background: var(--bubbleUser);
-      border-color: rgba(124,92,255,.28);
       border-bottom-right-radius:10px;
     }
 
     .bot .bubble{
       background: var(--bubbleBot);
-      border-color: rgba(255,255,255,.10);
       border-bottom-left-radius:10px;
     }
 
@@ -236,7 +200,6 @@
       align-items:center;
       justify-content:center;
       font-weight:900;
-      color:rgba(233,238,252,.9);
       user-select:none;
     }
 
@@ -262,11 +225,6 @@
       outline:none;
     }
 
-    .composer textarea:focus{
-      border-color: rgba(25,211,255,.55);
-      box-shadow: 0 0 0 4px rgba(25,211,255,.10);
-    }
-
     .sendBtn{
       width:52px;height:48px;
       border-radius:16px;
@@ -275,48 +233,12 @@
       background: linear-gradient(135deg, rgba(124,92,255,.9), rgba(25,211,255,.6));
       font-weight:900;
       color:var(--text);
-      transition:.15s;
     }
-
-    .sendBtn:hover{ filter:brightness(1.05); }
 
     .sendBtn:disabled{
       opacity:.55;
       cursor:not-allowed;
       filter: grayscale(1);
-    }
-
-    .typing{
-      display:inline-flex;
-      gap:6px;
-      align-items:center;
-      padding:10px 12px;
-      border-radius:14px;
-      border:1px solid rgba(255,255,255,.10);
-      background: rgba(255,255,255,.05);
-      color:var(--muted);
-      font-size:13px;
-    }
-
-    .dot{
-      width:6px;height:6px;border-radius:99px;
-      background: rgba(233,238,252,.8);
-      opacity:.4;
-      animation: bounce 1.2s infinite ease-in-out;
-    }
-
-    .dot:nth-child(2){ animation-delay:.15s; }
-    .dot:nth-child(3){ animation-delay:.30s; }
-
-    @keyframes bounce{
-      0%,80%,100%{ transform: translateY(0); opacity:.35; }
-      40%{ transform: translateY(-4px); opacity:1; }
-    }
-
-    @media (max-width: 900px){
-      .app{ grid-template-columns: 1fr; height:auto; }
-      .sidebar{ order:2; }
-      .chat{ height: 70vh; }
     }
   </style>
 </head>
@@ -324,7 +246,6 @@
 <body>
   <div class="app">
 
-    <!-- Sidebar -->
     <aside class="sidebar">
       <div class="brand">
         <div class="logo"></div>
@@ -336,13 +257,13 @@
 
       <div class="card">
         <div class="label">OpenAI API Key</div>
-        <input class="input" id="apiKey" type="password" placeholder="Paste your OpenAI API key..." />
+        <input class="input" id="apiKey" type="password" placeholder="Paste your OpenAI API key (sk-...)" />
         <div class="btnRow">
           <button class="btn btnPrimary" id="saveKeyBtn">Save</button>
           <button class="btn" id="clearBtn">Clear Chat</button>
         </div>
         <p class="small" style="margin-top:10px;">
-          ⚠️ Browser apps expose keys. For real deployment use backend.
+          IMPORTANT: Use a real OpenAI API Key from platform.openai.com
         </p>
       </div>
 
@@ -350,7 +271,7 @@
         <div class="label">Model</div>
         <input class="input" id="model" value="gpt-4o-mini" />
         <p class="small" style="margin:10px 0 0;">
-          Recommended: <span class="pill">gpt-4o-mini</span>
+          If 404 occurs, your key may not have access to that model.
         </p>
       </div>
 
@@ -361,18 +282,17 @@
 
       <p class="small">
         Built by <b>Sanjay</b> 💜<br/>
-        Tip: Press <b>Enter</b> to send (Shift+Enter for new line)
+        Tip: Enter = send, Shift+Enter = new line
       </p>
     </aside>
 
-    <!-- Chat Area -->
     <main class="chat">
       <div class="chatHeader">
         <div>
           <strong>Chat</strong><br/>
           <span id="status">Ready</span>
         </div>
-        <span class="pill">Dark • Neat UI</span>
+        <span style="font-size:12px;color:var(--muted);">Dark Mode</span>
       </div>
 
       <div class="messages" id="messages"></div>
@@ -385,7 +305,6 @@
   </div>
 
 <script>
-  // ===== Utilities =====
   const $ = (id) => document.getElementById(id);
 
   function escapeHTML(str){
@@ -402,7 +321,6 @@
     el.scrollTop = el.scrollHeight;
   }
 
-  // ===== UI Rendering =====
   function addMessage(role, text){
     const wrap = document.createElement("div");
     wrap.className = "msg " + (role === "user" ? "user" : "bot");
@@ -430,36 +348,6 @@
     scrollToBottom();
   }
 
-  function addTyping(){
-    const wrap = document.createElement("div");
-    wrap.className = "msg bot";
-    wrap.id = "typing";
-
-    const av = document.createElement("div");
-    av.className = "avatar";
-    av.textContent = "AI";
-
-    const bubble = document.createElement("div");
-    bubble.className = "typing";
-    bubble.innerHTML = `
-      <span class="dot"></span>
-      <span class="dot"></span>
-      <span class="dot"></span>
-      <span style="margin-left:8px;">Thinking...</span>
-    `;
-
-    wrap.appendChild(av);
-    wrap.appendChild(bubble);
-    $("messages").appendChild(wrap);
-    scrollToBottom();
-  }
-
-  function removeTyping(){
-    const t = $("typing");
-    if(t) t.remove();
-  }
-
-  // ===== Chat Memory =====
   let conversation = [];
 
   function resetChat(){
@@ -468,7 +356,6 @@
     addMessage("assistant", "Hi Sanjay 👋 I'm your AI chatbot. Ask me anything!");
   }
 
-  // ===== API Key Storage =====
   const KEY_NAME = "OPENAI_API_KEY_SINGLE_HTML";
 
   function loadKey(){
@@ -486,13 +373,25 @@
     alert("Saved ✅");
   });
 
-  // ===== OpenAI API (Chat Completions - FIXED) =====
   async function callOpenAI(userText){
-    const apiKey = $("apiKey").value.trim();
-    const model = $("model").value.trim() || "gpt-4o-mini";
-    const system = $("system").value.trim();
+    // Clean API key
+    let apiKey = $("apiKey").value.trim();
+    apiKey = apiKey.replace(/^Bearer\s+/i, "");
 
     if(!apiKey) throw new Error("Missing API Key");
+    if(!apiKey.startsWith("sk-")) throw new Error("Invalid API key. API key must start with sk-");
+
+    const system = $("system").value.trim();
+    const preferredModel = $("model").value.trim() || "gpt-4o-mini";
+
+    // If preferred model fails, try fallback models
+    const modelCandidates = [
+      preferredModel,
+      "gpt-4o-mini",
+      "gpt-4o",
+      "gpt-4.1-mini",
+      "gpt-4.1"
+    ];
 
     const messages = [
       { role: "system", content: system },
@@ -500,29 +399,42 @@
       { role: "user", content: userText }
     ];
 
-    const res = await fetch("https://api.openai.com/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        "Content-Type":"application/json",
-        "Authorization": "Bearer " + apiKey
-      },
-      body: JSON.stringify({
-        model: model,
-        messages: messages,
-        temperature: 0.7
-      })
-    });
+    let lastError = null;
 
-    if(!res.ok){
-      const errText = await res.text();
-      throw new Error(`API Error ${res.status}: ${errText}`);
+    for(const model of modelCandidates){
+      try{
+        const res = await fetch("https://api.openai.com/v1/chat/completions", {
+          method: "POST",
+          headers: {
+            "Content-Type":"application/json",
+            "Authorization": "Bearer " + apiKey
+          },
+          body: JSON.stringify({
+            model,
+            messages,
+            temperature: 0.7
+          })
+        });
+
+        if(!res.ok){
+          const errText = await res.text();
+          // store error but keep trying fallbacks
+          lastError = new Error(`Model ${model} failed. HTTP ${res.status}: ${errText}`);
+          continue;
+        }
+
+        const data = await res.json();
+        const out = (data.choices?.[0]?.message?.content || "").trim();
+        if(!out) return "No response received.";
+        return out;
+      }catch(e){
+        lastError = e;
+      }
     }
 
-    const data = await res.json();
-    return (data.choices?.[0]?.message?.content || "").trim() || "No response received.";
+    throw lastError || new Error("All model attempts failed.");
   }
 
-  // ===== Send Action =====
   async function send(){
     const text = $("prompt").value.trim();
     if(!text) return;
@@ -533,17 +445,14 @@
     addMessage("user", text);
     conversation.push({ role:"user", content:text });
 
-    addTyping();
     setStatus("AI is thinking...");
 
     try{
       const reply = await callOpenAI(text);
-      removeTyping();
       addMessage("assistant", reply);
       conversation.push({ role:"assistant", content: reply });
       setStatus("Ready");
     }catch(err){
-      removeTyping();
       addMessage("assistant", "❌ " + err.message);
       setStatus("Error");
     }finally{
@@ -552,7 +461,6 @@
     }
   }
 
-  // ===== Events =====
   $("sendBtn").addEventListener("click", send);
 
   $("prompt").addEventListener("keydown", (e) => {
@@ -568,7 +476,6 @@
     }
   });
 
-  // ===== Init =====
   loadKey();
   resetChat();
 </script>
